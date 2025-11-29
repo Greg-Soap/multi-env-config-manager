@@ -7,6 +7,7 @@ import { FormBase, FormField, FormFooter } from './base-form'
 import BaseDropdown from './base-dropdown'
 import BaseDialog from './base-dialog'
 import BaseAvatar from './base-avatar'
+import { ShowIf } from './show-if'
 
 export {
   BaseCarousel,
@@ -20,4 +21,5 @@ export {
   BaseDropdown,
   BaseDialog,
   BaseAvatar,
+  ShowIf,
 }

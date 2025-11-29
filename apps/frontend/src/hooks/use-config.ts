@@ -80,3 +80,30 @@ export function useConfigs(): { configs: ConfigValue[]; loading: boolean } {
   return { configs, loading };
 }
 
+/**
+ * Hook to check if a config value is enabled/truthy.
+ * Handles different value types: boolean, string "true"/"false", number 1/0.
+ * 
+ * @param key - The config key to check
+ * @returns boolean indicating if the config is enabled
+ * 
+ * @example
+ * ```tsx
+ * const isPricingEnabled = useConfigEnabled('app.pricing.enabled')
+ * ```
+ */
+export function useConfigEnabled(key: string): boolean {
+  const config = useConfig(key);
+
+  if (!config) return false;
+  
+  const value = config.value;
+  
+  // Handle different value types: boolean, string "true"/"false", number 1/0
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'string') return value.toLowerCase() === 'true';
+  if (typeof value === 'number') return value === 1;
+  
+  return false;
+}
+

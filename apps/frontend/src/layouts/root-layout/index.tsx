@@ -4,9 +4,9 @@ import Footer from './footer'
 
 export default function IndexLayout() {
   return (
-    <div className='flex flex-col min-h-screen h-full justify-between'>
+    <div className='flex flex-col min-h-screen'>
       <Header />
-      <main className='w-full flex flex-col items-center my-10'>
+      <main className='flex-1 w-full'>
         <Outlet />
       </main>
       <Footer />

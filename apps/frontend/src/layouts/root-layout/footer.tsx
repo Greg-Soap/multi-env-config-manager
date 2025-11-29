@@ -5,40 +5,39 @@ import { getRoutePath } from '@/config/get-route-path'
 
 export default function Footer() {
   return (
-    <footer className='w-full bg-gray-900 text-gray-300'>
+    <footer className='w-full bg-muted/50 border-t'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12'>
         <div className='grid grid-cols-1 md:grid-cols-4 gap-8'>
           <div className='col-span-1 md:col-span-2'>
-            <h1 className='text-2xl font-bold text-white'>Template</h1>
-            <p className='text-sm text-gray-400 max-w-md'>
-              A modern template for your next project. Built with the latest technologies and best
-              practices.
+            <h1 className='text-2xl font-bold text-foreground mb-2'>CloudSync Pro</h1>
+            <p className='text-sm text-muted-foreground max-w-md'>
+              Secure cloud storage with real-time synchronization. Your files, everywhere you go.
             </p>
           </div>
 
           <div className='col-span-1'>
-            <h3 className='text-sm font-semibold text-white uppercase tracking-wider mb-4'>
+            <h3 className='text-sm font-semibold text-foreground uppercase tracking-wider mb-4'>
               Navigation
             </h3>
             <FooterLinks />
           </div>
 
           <div className='col-span-1'>
-            <h3 className='text-sm font-semibold text-white uppercase tracking-wider mb-4'>
+            <h3 className='text-sm font-semibold text-foreground uppercase tracking-wider mb-4'>
               Newsletter
             </h3>
             <NewsletterForm />
           </div>
         </div>
 
-        <div className='mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4'>
-          <p className='text-sm text-gray-400'>
-            &copy; {new Date().getFullYear()} Your Company. All rights reserved.
+        <div className='mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4'>
+          <p className='text-sm text-muted-foreground'>
+            &copy; {new Date().getFullYear()} CloudSync Pro. All rights reserved.
           </p>
           <div className='flex gap-6'>
             <Link
               to={getRoutePath('about')}
-              className='text-sm text-gray-400 hover:text-white transition-colors'>
+              className='text-sm text-muted-foreground hover:text-foreground transition-colors'>
               About
             </Link>
           </div>
@@ -56,17 +55,15 @@ function NewsletterForm() {
 
   return (
     <form onSubmit={handleSubmit} className='space-y-4'>
-      <p className='text-sm text-gray-400'>Stay updated with our latest news and updates.</p>
+      <p className='text-sm text-muted-foreground'>Stay updated with our latest news and updates.</p>
       <div className='flex flex-col sm:flex-row gap-2'>
         <Input
           placeholder='Enter your email'
-          className='bg-gray-800 border-gray-700 text-white placeholder:text-gray-500 focus:border-gray-600 focus:ring-gray-600'
           type='email'
           required
         />
         <Button
-          type='submit'
-          className='bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-200'>
+          type='submit'>
           Subscribe
         </Button>
       </div>
@@ -81,7 +78,7 @@ function FooterLinks() {
         <li key={section.title}>
           <Link
             to={section.href}
-            className='text-sm text-gray-400 hover:text-white transition-colors duration-200'>
+            className='text-sm text-muted-foreground hover:text-foreground transition-colors duration-200'>
             {section.title}
           </Link>
         </li>
