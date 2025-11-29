@@ -1,0 +1,11 @@
+{
+  "name": "Config Manager Admin",
+  "short_name": "Config Admin",
+  "description": "Configuration management admin panel",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": []
+}
+

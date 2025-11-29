@@ -1,0 +1,194 @@
+# Multi-Environment Config Manager - Cursor Rules
+
+## Component Architecture
+
+### Reusable Components Priority
+
+**ALWAYS use reusable components from `apps/admin/src/components/reusable/` before creating new components or using base UI components directly.**
+
+### Available Reusable Components
+
+The following reusable components are available and should be used when appropriate:
+
+- **`BaseModal`** - For modal dialogs (use instead of `Dialog` from `@/components/ui/dialog`)
+- **`BaseDialog`** - For confirmation dialogs (use instead of `AlertDialog`)
+- **`BaseSelect`** - For dropdown selects (use instead of `Select` from `@/components/ui/select`)
+- **`BaseForm`** - Form components (`FormBase`, `FormField`, `FormFooter`) - Use with react-hook-form
+- **`BaseSheet`** - For side panels/sheets
+- **`BasePopover`** - For popover menus
+- **`BaseTooltip`** - For tooltips
+- **`BaseDropdown`** - For dropdown menus
+- **`BaseAvatar`** - For avatar displays
+- **`BaseCarousel`** - For carousels
+- **`BaseTab`** - For tab navigation
+- **`BaseTable`** - For data tables with columns, loading, and empty states
+
+### When to Use Reusable Components
+
+1. **Forms**: Always use `FormBase`, `FormField`, and `FormFooter` with react-hook-form
+2. **Modals**: Always use `BaseModal` instead of `Dialog`
+3. **Confirmation Dialogs**: Always use `BaseDialog` instead of `AlertDialog`
+4. **Selects**: Always use `BaseSelect` instead of `Select`
+5. **Sheets/Panels**: Always use `BaseSheet` instead of `Sheet`
+6. **Tables**: Always use `BaseTable` instead of `Table` from `@/components/ui/table`
+
+### Creating New Reusable Components
+
+**If a reusable component doesn't exist, create it following these guidelines:**
+
+1. **Location**: Create in `apps/admin/src/components/reusable/`
+2. **Naming**: Use `base-` prefix (e.g., `base-button.tsx`, `base-input.tsx`)
+3. **Structure**: Follow the pattern of existing reusable components:
+   - Comprehensive JSDoc comments with examples
+   - TypeScript interfaces for props
+   - Export from `index.ts`
+   - Built on top of shadcn/ui components when possible
+   - Consistent styling and behavior
+
+4. **Example Template**:
+```typescript
+/**
+ * A reusable [component name] built on top of shadcn/ui [base component].
+ * Provides [description of what it does].
+ *
+ * @example
+ * ```tsx
+ * <BaseComponent
+ *   prop1="value"
+ *   prop2={value}
+ * >
+ *   Content
+ * </BaseComponent>
+ * ```
+ */
+import type { ReactNode } from 'react'
+import { BaseComponent as ShadcnBaseComponent } from '@/components/ui/base-component'
+import { cn } from '@/lib/utils'
+
+interface BaseComponentProps {
+  /** Description of prop */
+  prop1?: string
+  /** Description of prop */
+  prop2?: ReactNode
+  /** Additional CSS classes */
+  className?: string
+}
+
+export function BaseComponent({
+  prop1,
+  prop2,
+  className,
+}: BaseComponentProps) {
+  return (
+    <ShadcnBaseComponent className={cn("default-classes", className)}>
+      {prop2}
+    </ShadcnBaseComponent>
+  )
+}
+```
+
+5. **Export**: Add to `apps/admin/src/components/reusable/index.ts`
+
+### Form Patterns
+
+**Always use react-hook-form with reusable form components:**
+
+```typescript
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { FormBase, FormField, FormFooter } from "@/components/reusable/base-form";
+
+const schema = z.object({
+  field: z.string().min(1, "Required"),
+});
+
+type FormData = z.infer<typeof schema>;
+
+const form = useForm<FormData>({
+  resolver: zodResolver(schema),
+  defaultValues: { field: "" },
+});
+
+<FormBase form={form} onSubmit={handleSubmit}>
+  <FormField form={form} name="field" label="Label" showMessage>
+    <Input />
+  </FormField>
+  <FormFooter>
+    <Button type="submit">Submit</Button>
+  </FormFooter>
+</FormBase>
+```
+
+### Table Patterns
+
+**Always use BaseTable for data tables:**
+
+```typescript
+import { BaseTable, type TableColumn } from "@/components/reusable/base-table";
+
+const columns: TableColumn<DataType>[] = [
+  { key: "name", label: "Name" },
+  { 
+    key: "actions", 
+    label: "Actions",
+    render: (row) => <Button onClick={() => handleAction(row)}>Action</Button>
+  },
+];
+
+<BaseTable
+  columns={columns}
+  data={data}
+  loading={isLoading}
+  emptyMessage="No data available"
+  emptyAction={{ label: "Create", onClick: handleCreate }}
+  getRowKey={(row) => row.id}
+/>
+```
+
+### Modal Patterns
+
+**Always use BaseModal for modals:**
+
+```typescript
+import BaseModal from "@/components/reusable/base-modal";
+
+<BaseModal
+  open={isOpen}
+  onClose={setIsOpen}
+  title="Modal Title"
+  description="Modal description"
+  size="large" // or "small" or "full"
+  hasFooter
+  footerContent={<Button>Action</Button>}
+>
+  {/* Modal content */}
+</BaseModal>
+```
+
+### Component Import Order
+
+1. React and external libraries
+2. Type imports
+3. UI components from `@/components/ui/`
+4. Reusable components from `@/components/reusable/`
+5. Services and utilities
+6. Types from SDK/packages
+
+### Code Style
+
+- Use TypeScript for all components
+- Use functional components (no classes)
+- Use descriptive prop names with JSDoc comments
+- Use `cn()` utility for className merging
+- Prefer composition over configuration
+- Export components from index files
+
+### When NOT to Create Reusable Components
+
+- One-off components specific to a single page
+- Very simple components that don't need abstraction
+- Components that are just wrappers without added value
+
+In these cases, use base UI components directly from `@/components/ui/`.
+
