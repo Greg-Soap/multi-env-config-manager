@@ -1,6 +1,7 @@
-import { Router, Response } from "express";
+import { Router, Response, Request } from "express";
 import db from "../db/database.js";
 import { authenticateToken, requireAdmin, AuthRequest } from "../middleware/auth.js";
+import { configWriteLimiter } from "../middleware/rate-limit.js";
 import type { ConfigValue, ConfigUpdate } from "@multi-env-config/config-sdk";
 
 let wssInstance: any = null;
@@ -60,7 +61,7 @@ router.get("/:key", (req: Request, res: Response) => {
 });
 
 // Create config (admin only)
-router.post("/", authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
+router.post("/", configWriteLimiter, authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
   try {
     const update: ConfigUpdate = req.body;
     const { key, value, description, environment } = update;
@@ -113,7 +114,7 @@ router.post("/", authenticateToken, requireAdmin, async (req: AuthRequest, res: 
 });
 
 // Update config (admin only)
-router.put("/:key", authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
+router.put("/:key", configWriteLimiter, authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
   try {
     const { key } = req.params;
     const { value, description, environment } = req.body as ConfigUpdate;
@@ -171,7 +172,7 @@ router.put("/:key", authenticateToken, requireAdmin, async (req: AuthRequest, re
 });
 
 // Delete config (admin only)
-router.delete("/:key", authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
+router.delete("/:key", configWriteLimiter, authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
   try {
     const { key } = req.params;
 

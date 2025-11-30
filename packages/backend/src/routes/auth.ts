@@ -3,10 +3,11 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import db from "../db/database.js";
 import { JWT_SECRET } from "../middleware/auth.js";
+import { authLimiter } from "../middleware/rate-limit.js";
 
 const router = Router();
 
-router.post("/login", async (req: Request, res: Response) => {
+router.post("/login", authLimiter, async (req: Request, res: Response) => {
   try {
     const { username, password } = req.body;
 
@@ -56,7 +57,7 @@ router.post("/login", async (req: Request, res: Response) => {
   }
 });
 
-router.post("/register", async (req: Request, res: Response) => {
+router.post("/register", authLimiter, async (req: Request, res: Response) => {
   try {
     const { username, password, role = "user" } = req.body;
 

@@ -4,6 +4,7 @@ import { createServer } from "http";
 import authRoutes from "./routes/auth.js";
 import configRoutes, { setWebSocketServer } from "./routes/config.js";
 import { createWebSocketServer } from "./websocket/server.js";
+import { apiLimiter } from "./middleware/rate-limit.js";
 
 const app = express();
 const httpServer = createServer(app);
@@ -29,6 +30,9 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use(express.json());
+
+// Apply general rate limiting to all routes
+app.use("/api", apiLimiter);
 
 // Routes
 app.use("/api/auth", authRoutes);
