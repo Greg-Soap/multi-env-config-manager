@@ -1,6 +1,5 @@
 import { SEO } from '@/components/seo'
 import { useConfigs, useConfigEnabled } from '@/hooks/use-config'
-import type { ConfigKey } from '@multi-env-config/config-sdk'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'

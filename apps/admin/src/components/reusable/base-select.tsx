@@ -24,8 +24,6 @@ import {
   SelectGroup,
   SelectLabel,
 } from "@/components/ui/select";
-import { cn } from "@/lib/utils";
-import type * as React from "react";
 
 export interface ICustomSelectProps {
   /** Default selected value */

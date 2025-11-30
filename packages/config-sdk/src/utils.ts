@@ -7,6 +7,10 @@ import type { ConfigValue } from "./types";
 import type { ConfigKey } from "./generated-types";
 import { CONFIG_KEYS } from "./generated-types";
 
+// Type guard to check if ConfigKey is not never
+type IsNever<T> = [T] extends [never] ? true : false;
+type NonNeverConfigKey = IsNever<ConfigKey> extends true ? string : ConfigKey;
+
 /**
  * Checks if a config value is enabled/truthy.
  * Handles different value types: boolean, string "true"/"false", number 1/0.
@@ -152,7 +156,8 @@ export function getConfigAsArray<T = unknown>(
  * @returns true if the key is valid
  */
 export function isValidConfigKey(key: string): key is ConfigKey {
-  return CONFIG_KEYS.includes(key as ConfigKey);
+  if (CONFIG_KEYS.length === 0) return false;
+  return (CONFIG_KEYS as readonly string[]).includes(key);
 }
 
 /**
@@ -168,6 +173,9 @@ export function isValidConfigKey(key: string): key is ConfigKey {
  * ```
  */
 export function getConfigKeysByPrefix(prefix: string): ConfigKey[] {
-  return CONFIG_KEYS.filter((key) => key.startsWith(prefix)) as ConfigKey[];
+  if (CONFIG_KEYS.length === 0) return [];
+  return (CONFIG_KEYS as readonly string[]).filter((key) => 
+    typeof key === "string" && key.startsWith(prefix)
+  ) as ConfigKey[];
 }
 

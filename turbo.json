@@ -6,6 +6,9 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**", "build/**"]
     },
+    "generate-types": {
+      "cache": false
+    },
     "dev": {
       "cache": false,
       "persistent": true

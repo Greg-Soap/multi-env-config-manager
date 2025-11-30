@@ -107,3 +107,24 @@ VITE_WS_URL=ws://localhost:3001/ws
 - **Frontend:** React, Vite, TypeScript, Tailwind CSS
 - **UI Components:** Radix UI, shadcn/ui
 
+## Type Generation
+
+Config types are automatically generated at build time from the database. The build process:
+
+1. Backend builds first (ensures database exists)
+2. SDK generates types from database configs
+3. SDK builds with generated types
+4. Frontend/Admin apps build (using typed SDK)
+
+**Manual type generation:**
+```bash
+# Generate types manually (useful during development)
+npm run generate-types
+
+# Or from SDK package
+cd packages/config-sdk
+npm run generate-types
+```
+
+**Note:** If the database doesn't exist during build, empty types will be generated. Run the backend at least once to create the database, or create configs manually.
+

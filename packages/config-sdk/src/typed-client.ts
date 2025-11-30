@@ -5,7 +5,8 @@
 
 import { ConfigClient } from "./client";
 import type { ConfigValue } from "./types";
-import type { ConfigKey, GetConfigValueType, ConfigSchemas } from "./generated-types";
+import type { ConfigKey, GetConfigValueType } from "./generated-types";
+import { ConfigSchemas } from "./generated-types";
 import { z } from "zod";
 
 /**
@@ -32,7 +33,7 @@ export class TypedConfigClient extends ConfigClient {
     if (!config) return null;
 
     // Validate the value against its schema
-    const schema = ConfigSchemas[key];
+    const schema = (ConfigSchemas as Record<string, z.ZodTypeAny>)[key];
     if (schema) {
       try {
         const validated = schema.parse(config.value);
@@ -68,7 +69,7 @@ export class TypedConfigClient extends ConfigClient {
   > {
     const configs = await this.getAllConfigs();
     return configs.map((config) => {
-      const schema = ConfigSchemas[config.key as ConfigKey];
+      const schema = (ConfigSchemas as Record<string, z.ZodTypeAny>)[config.key];
       if (schema) {
         try {
           const validated = schema.parse(config.value);
@@ -97,7 +98,7 @@ export class TypedConfigClient extends ConfigClient {
     const config = await this.getConfigTyped(key);
     if (!config) return false;
 
-    const value = config.value;
+    const value = config.value as unknown;
     if (typeof value === "boolean") return value;
     if (typeof value === "string") return value.toLowerCase() === "true";
     if (typeof value === "number") return value === 1;

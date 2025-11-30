@@ -6,7 +6,7 @@ import type { ConfigKey } from "@multi-env-config/config-sdk";
 
 export function useConfig(key: ConfigKey): ConfigValue | null {
   const [config, setConfig] = useState<ConfigValue | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadConfig() {
@@ -94,8 +94,8 @@ export function useConfigs(): { configs: ConfigValue[]; loading: boolean } {
  * const isPricingEnabled = useConfigEnabled('app.pricing.enabled')
  * ```
  */
-export function useConfigEnabled(key: ConfigKey): boolean {
-  const config = useConfig(key);
+export function useConfigEnabled(key: ConfigKey | string): boolean {
+  const config = useConfig(key as ConfigKey);
   return isConfigEnabled(config);
 }
 

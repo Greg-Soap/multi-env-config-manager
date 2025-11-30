@@ -1,7 +1,6 @@
 import { SEO } from '@/components/seo'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { ShowIf } from '@/components/reusable/show-if'
 import { Users, Target, Award, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { getRoutePath } from '@/config/get-route-path'
@@ -93,7 +92,7 @@ export default function AboutPage() {
           <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto'>
             {team.map((member, index) => (
               <Card key={index} className='p-6 text-center hover:shadow-lg transition-shadow'>
-                <div className='w-24 h-24 rounded-full bg-primary/10 rounded-full mx-auto mb-4 flex items-center justify-center'>
+                <div className='w-24 h-24  bg-primary/10 rounded-full mx-auto mb-4 flex items-center justify-center'>
                   <Users className='h-12 w-12 text-primary' />
                 </div>
                 <h3 className='text-xl font-semibold mb-1'>{member.name}</h3>
