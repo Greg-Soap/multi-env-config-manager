@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { getConfigClient } from "@/services/config.service";
 import type { ConfigValue } from "@multi-env-config/config-sdk";
+import type { ConfigKey } from "@/types/config-keys";
 
-export function useConfig(key: string): ConfigValue | null {
+export function useConfig(key: ConfigKey): ConfigValue | null {
   const [config, setConfig] = useState<ConfigValue | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -84,7 +85,7 @@ export function useConfigs(): { configs: ConfigValue[]; loading: boolean } {
  * Hook to check if a config value is enabled/truthy.
  * Handles different value types: boolean, string "true"/"false", number 1/0.
  * 
- * @param key - The config key to check
+ * @param key - The config key to check (must be a valid ConfigKey)
  * @returns boolean indicating if the config is enabled
  * 
  * @example
@@ -92,7 +93,7 @@ export function useConfigs(): { configs: ConfigValue[]; loading: boolean } {
  * const isPricingEnabled = useConfigEnabled('app.pricing.enabled')
  * ```
  */
-export function useConfigEnabled(key: string): boolean {
+export function useConfigEnabled(key: ConfigKey): boolean {
   const config = useConfig(key);
 
   if (!config) return false;

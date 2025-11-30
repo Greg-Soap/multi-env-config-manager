@@ -41,11 +41,6 @@ export function createConfigTableColumns({
       render: (config) => config.environment || "All",
     },
     {
-      key: "updatedBy",
-      label: "Updated By",
-      render: (config) => config.updatedBy || "-",
-    },
-    {
       key: "actions",
       label: "Actions",
       render: (config) => (
